@@ -1,0 +1,77 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - localhost
+  - localhost.ptlogin2.qq.com
+  - '*.msftconnecttest.com'
+  - '*.msftncsi.com'
+  - ipv6.msftncsi.com
+  - connectivitycheck.gstatic.com
+  - www.gstatic.com
+  - captive.apple.com
+  - '*.apple.com'
+  - time.*.com
+  - time.*.gov
+  - time.*.edu.cn
+  - time1.cloud.tencent.com
+  - time.apple.com
+  - time.windows.com
+  - pool.ntp.org
+  - '*.pool.ntp.org'
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  - 1.1.1.1
+  - 8.8.8.8
+  nameserver-policy:
+    geosite:cn,private,apple:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  nameserver:
+  - https://1.1.1.1/dns-query#RULES
+  - https://8.8.8.8/dns-query#RULES
+  proxy-server-nameserver:
+  - 119.29.29.29
+  - 223.5.5.5
+  direct-nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  direct-nameserver-follow-policy: true
+tun:
+  auto-detect-interface: true
+  auto-route: true
+  dns-hijack:
+  - any:53
+  enable: true
+  stack: system
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: true
+  sniff:
+    TLS:
+      ports:
+      - 443
+      - 8443
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+    QUIC:
+      ports:
+      - 443
+      - 8443
