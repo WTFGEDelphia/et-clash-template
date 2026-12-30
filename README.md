@@ -27,6 +27,8 @@ https://raw.githubusercontent.com/WTFGEDelphia/et-clash-template/main/et-clash.i
 
 `Loopback.yaml` 是一份独立配置，不走订阅转换：它在 iPhone 上用 Clash Mi 的 TUN 建一个本地回环（loopback-address `10.7.0.1`），替代 LocalDevVPN，让 SideStore 能连上本机做 Refresh All。全部流量直连（`MATCH,DIRECT`），不经过任何代理节点。
 
+为什么需要它：SideStore 原本依赖 [LocalDevVPN](https://github.com/jkcoxson/LocalDevVPN) 在本机建回环隧道，但它已于 2026 年 12 月 9–10 日被苹果从 App Store 全球下架，作者仓库 README 也明说已被移除——没下载过就再也装不回来（自签需要付费开发者账号的 VPN entitlement），已装的也别删。这份 Clash Mi 配置就是它的替代方案：同样的 10.7.0.1 回环，换个还在架的壳。SideStore 本体见 [wtfdelphia/SideStore](https://github.com/wtfdelphia/SideStore)（自用 fork，含登录与配对文件修复）。
+
 ### 导入 Clash Mi
 
 在线导入地址（二选一，Clash Mi 里添加订阅/配置时粘贴）：
